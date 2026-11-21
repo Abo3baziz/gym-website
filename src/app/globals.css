@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-surface: #E9ECFF;
+  --color-accent: #808CFD;
+  --color-ink: #000000;
+  --color-paper: #FFFFFF;
+  --font-heading: var(--font-anek-tamil);
+  --font-body: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+  --font-logo: var(--font-instrument-sans);
+}
