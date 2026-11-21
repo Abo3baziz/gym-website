@@ -2,54 +2,67 @@
 
 ## Task Information
 
-- **Task ID:** 04
-- **Title:** Implement the About page (`/about`)
-- **Objective:** Compose the About page from shared components and new section components.
+- **Task ID:** 05
+- **Title:** Implement the About page (`/about`, bilingual)
+- **Objective:** Compose the About page: hero headline, vision section, dynamic open gym, reconnect band, CTA, footer — matching Penpot at 1280/800/375.
 - **Current problem:** `/about` does not exist.
-- **Proposed solution:** Build the page's sections under `src/components/sections/` and render from `src/app/about/page.tsx`.
-- **User benefit:** The gym's story/values page.
-- **Scope of work:** About page only.
+- **Proposed solution:** New section components under `src/components/sections/`, rendered from `src/app/[locale]/about/page.tsx`.
+- **User benefit:** The gym's story and values page, in English and Arabic.
+- **Scope of work:** About page sections + making the CTA band configurable. Nothing else.
 
 ## Technical Instructions
 
-- **Branch:** Create `ui/about-page` from `ui/project-scaffold-home` (or from `main` after that branch lands — follow the orchestrator's instruction at delegation time). Conventional Commit, e.g. `feat(about): implement about page sections`.
-- **Dependencies:** Tasks 01–04 complete (Home establishes the section conventions).
+- **Branch:** Continue on `ui/project-scaffold-home`. Conventional Commit: `feat(about): implement about page sections`.
+- **Dependencies:** Tasks 01–04 and 08 complete; `public/images/about-reconnect.png` in place (orchestrator confirms at delegation).
 
-### Page structure (desktop, 1280px)
-
-Top to bottom:
+### Page structure — Desktop (1280px)
 
 1. `Nav`
-2. **Hero headline** — `ABOUT US` in Heading 1 style (Anek Tamil 800, 116px, uppercase)
-3. **Header section** — 480px, 2 children (layout/text: pending assets)
-4. **Dynamic open gym section** — 480px, 2 children (pending)
-5. **Reconnect section** — 480px, 1 child (pending)
-6. **Call to action section** — 480px, same pattern as Home's CTA (copy may differ; pending)
+2. **Hero headline** — identical pattern to Home's: white band, H1 `ABOUT US`, padding 101/20/20/20, fluid Heading 1.
+3. **Header section ("Our vision")** — 480px row: text panel (853, left) + image (427, right; `about-header.png`). Text panel (padding 30/20/30/20): eyebrow `OUR VISION` (Anek Tamil 700, 22px, uppercase), title `Tap into Your Primal Power. Forge a Stronger You.` (Heading 2 style), paragraph (Paragraph 2 style):
+   `Primal Training is committed to delivering a training experience rooted in raw strength, functional fitness, and unwavering community support. We empower our members to tap into their primal power, achieve their goals, and live a life of strength, resilience, and unwavering determination.`
+4. **Dynamic open gym section** — 480px row, mirrored from the vision section: image (853, left; `about-open-gym.png`) + text panel (427, right; padding 30/20/30/20): title `DYNAMIC OPEN GYM` (Heading 2, renders on two lines as in the design) + paragraph (Paragraph 2):
+   `At Primal Training, we strip away the fluff and focus on the fundamentals. Our expert coaches guide you through intense, functional workouts designed to build raw strength, resilience, and a body capable of anything.`
+5. **Reconnect section** — 480px full-bleed band: `about-reconnect.png` as the background image (1280×480, cover), padding 20, overlaid text `We've created a space where you can reconnect with your primal self.` (Heading 2 style, white).
+6. **Call to action section** — same content as Home's, but on **bg surface (#E9ECFF)** with a **primary (accent) button**. Refactor `CallToActionSection` to take the band color and button variant as props; Home's usage must remain byte-identical in output.
 7. `Footer`
 
-### Pending assets (attached by the orchestrator before this task starts)
+### Responsive spec
 
-- Section copy, measurements, and styles for sections 3–6.
-- Exported images into `public/images/`.
-- Tablet (800px) and mobile (375px) arrangements.
+**Tablet (800px):** hero headline 249px; vision and open-gym sections side-by-side at 400/400 (375px tall, content may flow); reconnect 375px; CTA 480px with 660px content.
 
-Until those are attached, do not start this task.
+**Mobile (375px), stacked:** vision section ~762px (text panel over/under image — text first, then image, per the design's column-reverse order); open-gym ~541px; reconnect 480px (text 335 wide); CTA ~511px with 335px content.
 
-### General rules
+Between breakpoints, interpolate with standard responsive utilities; the alternating left/right image pattern of the two middle sections collapses to consistent stacking on mobile (text panel first in reading order, image second — mirror flips automatically in Arabic).
 
-- Same conventions as Task 04 (Reveal usage, exact copy, heading hierarchy).
-- Reuse Home's section components where the design repeats a pattern (e.g. the CTA section) rather than duplicating code — extract to `src/components/sections/` with content props if needed.
+### Motion
+
+- Vision/open-gym text content and the reconnect headline get `Reveal`.
+- The reconnect background image renders immediately (no reveal on full-bleed backgrounds).
+
+### Catalog keys (add to BOTH `messages/en.json` and `messages/ar.json`)
+
+- `about.vision.eyebrow`: `OUR VISION` / `رؤيتنا`
+- `about.vision.title`: `Tap into Your Primal Power. Forge a Stronger You.` / `استلهم قوّتك البدائية. اصقل نسخة أقوى منك.`
+- `about.vision.paragraph`: (EN as in the spec above) / `في بريمال ترينينغ، نقدّم تجربة تدريب متجذّرة في القوة الخام واللياقة الوظيفية ودعمٍ مجتمعيٍّ لا يتزعزع. نمكّن أعضاءنا من استلهام قوتهم البدائية، وتحقيق أهدافهم، وعيش حياة قوّتها الصلابة والإصرار.`
+- `about.openGym.title`: `DYNAMIC OPEN GYM` / `صالة مفتوحة ديناميكية`
+- `about.openGym.paragraph`: (EN as in the spec above) / `في بريمال ترينينغ نتجاوز الحيل السريعة ونركّز على الأساسيات. يرشدك مدربونا الخبراء عبر تمارين وظيفية عالية الشدّة صُمّمت لبناء قوة خام وصمود وجسد قادر على أي شيء.`
+- `about.reconnect.title`: `We've created a space where you can reconnect with your primal self.` / `خلقنا مساحة تتمكن فيها من التواصل مع ذاتك البدائية.`
+- `imageAlt.aboutHeader` / `imageAlt.aboutOpenGym` / `imageAlt.aboutReconnect`: descriptive alt text in both locales (Arabic versions authored by the implementer are acceptable — maintainer reviews them with the rest of the copy).
+- The CTA copy reuses the existing `home.cta` keys (do not duplicate strings; the shared component reads them).
 
 ## Acceptance Criteria
 
-- `npm run build` and `npm run lint` pass.
-- `/about` renders all blocks in order with correct copy, colors, and type scale at 1280px, plus tablet/mobile per attached specs.
-- No duplicated section code where the design reuses a pattern.
-- Committed on the branch named at delegation; `PROJECT_PROGRESS.md` task 05 row updated to `done`.
+- `npm run build` (static `/en/about` and `/ar/about`) and `npm run lint` pass.
+- `/en/about` renders the six blocks in order with the alternating image sides, the full-bleed reconnect band, and the surface CTA band with primary button at 1280px.
+- `/ar/about` mirrors correctly with Arabic copy; images untransformed.
+- Home's CTA output unchanged after the refactor (verify by diffing the rendered Home CTA markup before/after).
+- Tablet and mobile match the arrangements above; no horizontal overflow at 320px.
+- `PROJECT_PROGRESS.md` task 05 row → `done` in your commit.
 
 ## Agent Instructions
 
 - **Implementation model:** DeepSeek V4.1 Flash.
 - Read `AGENTS.md`, `PROJECT_CONTEXT.md`, the previous task files, and this file first.
-- Do not restyle shared components; report needed changes instead.
-- Report: sections built, deviations, validation results.
+- Stage only files you create/modify; never `git add -A`.
+- Report: sections built, the CTA refactor approach, responsive decisions, validation results, deviations, commit hash.
