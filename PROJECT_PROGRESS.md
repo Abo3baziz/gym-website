@@ -24,8 +24,8 @@ Status: planning complete; bilingual scope added; implementation in progress.
 |---|---|---|
 | 01 | Project scaffold | done — reviewed by orchestrator (build + lint verified); Next 15.5.29 chosen over 16.x because the 16.x template dropped `@tailwindcss/postcss` |
 | 02 | Core components (Nav, MobileNav, Footer, Button, ClassCard, Reveal) + data files | done — reviewed by orchestrator (build + lint verified); ambiguity calls: 768px nav breakpoint, mobile menu closed by default, interim mobile footer spacing pending tablet/mobile specs |
-| 03 | i18n foundation (next-intl, EN + AR, RTL, Arabic fonts, switcher) | done — build + lint verified; static `/en` + `/ar`, Arabic RTL + font pairing, language switcher in desktop and mobile nav |
-| 04 | Home page (bilingual) | pending |
+| 03 | i18n foundation (next-intl, EN + AR, RTL, Arabic fonts, switcher) | done — reviewed by orchestrator (build + lint verified; catalogs match the contract incl. Arabic drafts; SSG `/en` + `/ar`) |
+| 04 | Home page (bilingual) | pending — awaiting image assets + tablet/mobile spec handoff from orchestrator |
 | 05 | About page (bilingual) | pending |
 | 06 | Reserve page (bilingual) | pending |
 | 07 | Final polish (monogram favicon, per-page metadata, remove unused template assets) | pending |
