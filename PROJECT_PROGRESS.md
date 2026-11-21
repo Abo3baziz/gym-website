@@ -29,7 +29,7 @@ Status: planning complete; bilingual scope added; implementation in progress.
 | 05 | About page (bilingual) | pending — awaiting About section extraction + the missing full-width image |
 | 06 | Reserve page (bilingual) | pending |
 | 07 | Final polish (monogram favicon, per-page metadata, remove unused template assets) | pending |
-| 08 | Shared component fixes (Button focus ring on accent band, footer 320px overflow, LTR brand lockups in RTL) | pending |
+| 08 | Shared component fixes (Button focus ring on accent band, footer 320px overflow, LTR brand lockups in RTL) | done — per-variant focus outlines, fluid footer wordmark (30px at 320, 52.43px at ≥768), LTR lockups in Nav/MobileNav/Footer |
 
 ## Branches
 

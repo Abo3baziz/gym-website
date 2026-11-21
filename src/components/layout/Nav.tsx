@@ -37,7 +37,7 @@ export default function Nav() {
         aria-label={tA11y("mainNav")}
         className="mx-auto flex h-[81px] w-full max-w-[1240px] items-center justify-between"
       >
-        <Link href="/" className="flex items-center gap-3 text-ink">
+        <Link href="/" dir="ltr" className="flex items-center gap-3 text-ink">
           <LogoMark />
           <span className="font-logo text-[20px] font-bold">PrimalTraining</span>
         </Link>

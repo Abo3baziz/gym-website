@@ -34,9 +34,12 @@ export default function Footer() {
   return (
     <footer className="w-full bg-surface px-5 pb-[50px] pt-[27px]">
       <div className="mx-auto w-full max-w-[1240px]">
-        <div className="flex flex-col items-start gap-6 md:flex-row md:items-center">
+        <div
+          dir="ltr"
+          className="flex flex-col items-start gap-6 md:flex-row md:items-center"
+        >
           <FooterMark />
-          <span className="font-logo text-[52.43px] font-bold leading-none tracking-[-0.05em] text-ink">
+          <span className="font-logo text-[clamp(1.875rem,5.007vw_+_0.874rem,3.276875rem)] font-bold leading-none tracking-[-0.05em] text-ink">
             PrimalTraining
           </span>
         </div>

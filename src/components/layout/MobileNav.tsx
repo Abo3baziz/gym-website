@@ -58,7 +58,7 @@ export default function MobileNav() {
   return (
     <header className="w-full bg-surface px-5 md:hidden">
       <div className="flex h-[81px] items-center justify-between">
-        <Link href="/" className="flex items-center gap-3 text-ink">
+        <Link href="/" dir="ltr" className="flex items-center gap-3 text-ink">
           <LogoMark />
           <span className="font-logo text-[20px] font-bold">PrimalTraining</span>
         </Link>
