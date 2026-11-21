@@ -10,3 +10,18 @@
   --font-mono: var(--font-geist-mono);
   --font-logo: var(--font-instrument-sans);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 500ms ease,
+      transform 500ms ease;
+  }
+
+  .reveal.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

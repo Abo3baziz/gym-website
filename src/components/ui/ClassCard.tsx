@@ -1,0 +1,29 @@
+import Button from "@/components/ui/Button";
+import type { ClassInfo } from "@/data/classes";
+
+type ClassCardProps = {
+  classInfo: ClassInfo;
+};
+
+const bodyTextClasses =
+  "font-body text-[19px] leading-[1.31] tracking-[-0.57px] text-ink";
+
+export default function ClassCard({ classInfo }: ClassCardProps) {
+  return (
+    <article className="flex h-full flex-col bg-surface p-[30px]">
+      <h3 className="font-heading text-[45px] font-bold uppercase leading-[0.91] tracking-[-1.35px] text-ink">
+        {classInfo.title}
+      </h3>
+      <div className="mt-[25px] flex flex-col gap-[25px]">
+        <p className={bodyTextClasses}>{classInfo.weekdays}</p>
+        <p className={bodyTextClasses}>{classInfo.weekends}</p>
+        <p className={bodyTextClasses}>{classInfo.description}</p>
+      </div>
+      <div className="mt-auto pt-[30px]">
+        <Button href="/reserve" variant="primary">
+          reserve your spot
+        </Button>
+      </div>
+    </article>
+  );
+}
