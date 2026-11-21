@@ -5,10 +5,19 @@
   --color-accent: #808CFD;
   --color-ink: #000000;
   --color-paper: #FFFFFF;
+}
+
+@theme {
   --font-heading: var(--font-anek-tamil);
   --font-body: var(--font-geist);
   --font-mono: var(--font-geist-mono);
   --font-logo: var(--font-instrument-sans);
+}
+
+html.locale-arabic {
+  --font-heading: var(--font-lalezar);
+  --font-body: var(--font-plex-arabic);
+  --font-mono: var(--font-plex-arabic);
 }
 
 @media (prefers-reduced-motion: no-preference) {

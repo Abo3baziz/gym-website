@@ -1,10 +1,12 @@
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import LocaleSwitcher from "@/components/layout/LocaleSwitcher";
 import Button from "@/components/ui/Button";
+import { Link } from "@/i18n/navigation";
 
 const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-];
+  { labelKey: "home", href: "/" },
+  { labelKey: "about", href: "/about" },
+] as const;
 
 function LogoMark() {
   return (
@@ -26,10 +28,13 @@ function LogoMark() {
 }
 
 export default function Nav() {
+  const t = useTranslations("nav");
+  const tA11y = useTranslations("a11y");
+
   return (
     <header className="hidden w-full bg-surface px-5 md:block">
       <nav
-        aria-label="Main"
+        aria-label={tA11y("mainNav")}
         className="mx-auto flex h-[81px] w-full max-w-[1240px] items-center justify-between"
       >
         <Link href="/" className="flex items-center gap-3 text-ink">
@@ -37,17 +42,18 @@ export default function Nav() {
           <span className="font-logo text-[20px] font-bold">PrimalTraining</span>
         </Link>
         <div className="flex items-center gap-[60px]">
+          <LocaleSwitcher />
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               className="font-mono text-[15px] uppercase leading-[1.1] tracking-[-0.15px] text-ink transition-opacity hover:opacity-70"
             >
-              {link.label}
+              {t(link.labelKey)}
             </Link>
           ))}
           <Button href="/reserve" variant="primary">
-            reserve your spot
+            {t("reserve")}
           </Button>
         </div>
       </nav>

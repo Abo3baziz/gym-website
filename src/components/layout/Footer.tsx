@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { contact } from "@/data/contact";
 import { openingHours } from "@/data/hours";
 import { socials } from "@/data/socials";
@@ -28,6 +29,8 @@ const sectionHeadingClasses =
   "font-heading text-[22px] font-bold uppercase leading-[1.31] tracking-[-0.66px] text-ink";
 
 export default function Footer() {
+  const t = useTranslations("footer");
+
   return (
     <footer className="w-full bg-surface px-5 pb-[50px] pt-[27px]">
       <div className="mx-auto w-full max-w-[1240px]">
@@ -40,32 +43,32 @@ export default function Footer() {
 
         <div className="mt-16 grid grid-cols-1 gap-10 md:mt-[169px] md:grid-cols-3">
           <section>
-            <h2 className={sectionHeadingClasses}>{contact.title}</h2>
+            <h2 className={sectionHeadingClasses}>{t("contact")}</h2>
             <ul className="mt-[25px] space-y-1">
               <li className={detailTextClasses}>
-                {contact.phone.label}: {contact.phone.value}
+                {t("phone")} {contact.phone}
               </li>
               <li className={detailTextClasses}>
-                {contact.email.label}: {contact.email.value}
+                {t("email")} {contact.email}
               </li>
             </ul>
           </section>
 
           <section>
-            <h2 className={sectionHeadingClasses}>{openingHours.title}</h2>
+            <h2 className={sectionHeadingClasses}>{t("hours")}</h2>
             <ul className="mt-[25px] space-y-1">
-              {openingHours.rows.map((row) => (
-                <li key={row} className={detailTextClasses}>
-                  {row}
+              {openingHours.map((row) => (
+                <li key={row.labelKey} className={detailTextClasses}>
+                  {t(row.labelKey)} {row.time}
                 </li>
               ))}
             </ul>
           </section>
 
           <section>
-            <h2 className={sectionHeadingClasses}>{socials.title}</h2>
+            <h2 className={sectionHeadingClasses}>{t("social")}</h2>
             <ul className="mt-[25px] space-y-1">
-              {socials.links.map((social) => (
+              {socials.map((social) => (
                 <li key={social.label}>
                   <a
                     href={social.href}

@@ -1,13 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import LocaleSwitcher from "@/components/layout/LocaleSwitcher";
+import { Link } from "@/i18n/navigation";
 
 const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "RESERVE YOUR CLASS", href: "/reserve" },
-];
+  { labelKey: "home", href: "/" },
+  { labelKey: "about", href: "/about" },
+  { labelKey: "reserveLong", href: "/reserve" },
+] as const;
 
 function LogoMark() {
   return (
@@ -31,6 +33,8 @@ function LogoMark() {
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const t = useTranslations("nav");
+  const tA11y = useTranslations("a11y");
 
   useEffect(() => {
     if (!open) {
@@ -63,7 +67,7 @@ export default function MobileNav() {
           type="button"
           aria-expanded={open}
           aria-controls="mobile-nav-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? tA11y("closeMenu") : tA11y("openMenu")}
           onClick={() => setOpen((current) => !current)}
           className="flex h-[32px] w-[32px] items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
@@ -82,7 +86,7 @@ export default function MobileNav() {
         </button>
       </div>
       <div id="mobile-nav-menu" hidden={!open} className="pb-8 pt-2">
-        <nav aria-label="Mobile">
+        <nav aria-label={tA11y("mobileNav")}>
           <ul className="flex flex-col gap-6">
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -91,12 +95,13 @@ export default function MobileNav() {
                   onClick={() => setOpen(false)}
                   className="font-mono text-[30px] uppercase leading-[1.1] text-ink transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  {link.label}
+                  {t(link.labelKey)}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
+        <LocaleSwitcher className="mt-8" onNavigate={() => setOpen(false)} />
       </div>
     </header>
   );

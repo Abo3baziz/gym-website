@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Button from "@/components/ui/Button";
 import type { ClassInfo } from "@/data/classes";
 
@@ -9,6 +10,8 @@ const bodyTextClasses =
   "font-body text-[19px] leading-[1.31] tracking-[-0.57px] text-ink";
 
 export default function ClassCard({ classInfo }: ClassCardProps) {
+  const t = useTranslations("nav");
+
   return (
     <article className="flex h-full flex-col bg-surface p-[30px]">
       <h3 className="font-heading text-[45px] font-bold uppercase leading-[0.91] tracking-[-1.35px] text-ink">
@@ -21,7 +24,7 @@ export default function ClassCard({ classInfo }: ClassCardProps) {
       </div>
       <div className="mt-auto pt-[30px]">
         <Button href="/reserve" variant="primary">
-          reserve your spot
+          {t("reserve")}
         </Button>
       </div>
     </article>

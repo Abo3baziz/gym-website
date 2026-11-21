@@ -1,0 +1,95 @@
+{
+  "metadata": {
+    "title": "PrimalTraining — Train Hard. Live Better"
+  },
+  "a11y": {
+    "mainNav": "Main navigation",
+    "mobileNav": "Mobile navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "languageSwitcher": "Language"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "reserve": "reserve your spot",
+    "reserveLong": "RESERVE YOUR CLASS"
+  },
+  "footer": {
+    "contact": "COntact",
+    "phone": "Phone:",
+    "email": "Email:",
+    "hours": "Opening Hours",
+    "social": "Social",
+    "monFri": "MON – FRI",
+    "saturdays": "SATURDAYS",
+    "sundays": "SUNDAYS",
+    "holidays": "HOLIDAYS"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "FOR THE COMMITTED",
+      "title": "Train Hard. Live Better",
+      "paragraph": "Train like an athlete with top-tier equipment and expert programming. Whether you're building muscle or breaking PRs, we help you push past limits.",
+      "link": "About us"
+    },
+    "guidedBy": {
+      "title": "Guided by experts",
+      "paragraph": "We believe in creating a positive environment where you can thrive. We're here to help you achieve your goals and unlock your full potential."
+    },
+    "community": "Join the COMMUNITY",
+    "discover": {
+      "title": "DISCOVER YOUR POTENTIAL",
+      "features": [
+        {
+          "title": "Expert Coaching",
+          "paragraph": "Trainers who are passionate about your progress."
+        },
+        {
+          "title": "Results-Driven Programs",
+          "paragraph": "Workouts that deliver tangible, measurable results."
+        },
+        {
+          "title": "A Supportive Tribe",
+          "paragraph": "A community that pushes you to be your best."
+        }
+      ],
+      "link": "View classes"
+    },
+    "cta": {
+      "eyebrow": "WHAT WE BELIEVE IN",
+      "title": "Join the Primal Tribe Today!"
+    }
+  },
+  "about": {
+    "title": "ABOUT US"
+  },
+  "reserve": {
+    "title": "BOOK A SESSION"
+  },
+  "classes": [
+    {
+      "slug": "strength",
+      "title": "Strength",
+      "weekdays": "Weekdays at 6AM",
+      "weekends": "Weekends and Holidays at 8AM",
+      "description": "Build a foundation of raw power with our comprehensive weightlifting and strength training programs."
+    },
+    {
+      "slug": "class-2",
+      "title": "Strength",
+      "weekdays": "Weekdays at 6AM",
+      "weekends": "Weekends and Holidays at 8AM",
+      "description": "Build a foundation of raw power with our comprehensive weightlifting and strength training programs.",
+      "todo": "TODO(copy)"
+    },
+    {
+      "slug": "class-3",
+      "title": "Strength",
+      "weekdays": "Weekdays at 6AM",
+      "weekends": "Weekends and Holidays at 8AM",
+      "description": "Build a foundation of raw power with our comprehensive weightlifting and strength training programs.",
+      "todo": "TODO(copy)"
+    }
+  ]
+}
