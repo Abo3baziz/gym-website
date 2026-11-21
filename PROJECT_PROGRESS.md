@@ -19,7 +19,7 @@ Status: planning complete, implementation starting.
 
 | # | Task | Status |
 |---|---|---|
-| 01 | Project scaffold | in progress |
+| 01 | Project scaffold | done |
 | 02 | Core components (Nav, MobileNav, Footer, Button, ClassCard, Reveal) + data files | pending |
 | 03 | Home page | pending |
 | 04 | About page | pending |
