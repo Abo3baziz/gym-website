@@ -16,15 +16,20 @@
 
 ### Favicon
 
-Replace the Next template `favicon.ico` wiring: the orchestrator has supplied `public/icon.svg` (the brand mark on a lavender rounded square, derived from the Penpot vector) and `public/favicon.ico` (32×32 ICO). Wire both via the `[locale]` layout metadata `icons` config (`icon: "/icon.svg"` plus the ICO fallback) so every page in every locale carries them.
+Delete the Next template `src/app/favicon.ico` — it conflicts with the orchestrator-supplied `public/favicon.ico` (currently a 500 on `/favicon.ico` in dev). Then wire the supplied brand assets (`public/icon.svg`, `public/favicon.ico`) via the `[locale]` layout metadata `icons` config (`icon: "/icon.svg"`, plus the ICO fallback) so every page in every locale carries them.
 
 ### Per-page metadata
 
-In each page (`[locale]/page.tsx`, `about/page.tsx`, `reserve/page.tsx`):
+In each page (`[locale]/page.tsx`, `about/page.tsx`, `reserve/page.tsx`) add `generateMetadata` with locale-aware title + description (add the keys to BOTH catalogs under `metadata.about` / `metadata.reserve`; the root title stays for Home):
 
-- `title` — locale-appropriate: Home "PrimalTraining — Train Hard. Live Better" / «PrimalTraining — تدرّب بقوة. عِش حياةً أفضل.»; About "About Us — PrimalTraining" / «من نحن — PrimalTraining»; Reserve "Book a Session — PrimalTraining" / «احجز حصتك — PrimalTraining»
-- `description` — one sentence per page, matching the page's actual content, in both locales
-- hreflang alternates (already wired in Task 03 — extend per-page)
+- Home title (existing): `PrimalTraining — Train Hard. Live Better` / `PrimalTraining — تدرّب بقوة. عِش حياةً أفضل.`
+- About title: `About Us — PrimalTraining` / `من نحن — PrimalTraining`
+- Reserve title: `Book a Session — PrimalTraining` / `احجز حصتك — PrimalTraining`
+- Home description: `A gym for the committed. Strength, conditioning, and community classes with expert coaching.` / `نادٍ للملتزمين. حصص قوة وتحمّل بدني ومجتمعية بإشراف مدربين خبراء.`
+- About description: `Our story: a training experience rooted in raw strength, functional fitness, and unwavering community support.` / `قصتنا: تجربة تدريب متجذّرة في القوة الخام واللياقة الوظيفية ودعمٍ مجتمعيٍّ لا يتزعزع.`
+- Reserve description: `Browse our class types — strength, conditioning, and community classes — and reserve your spot at PrimalTraining.` / `تصفّح أنواع حصصنا — القوة والتحمّل البدني والحصص المجتمعية — واحجز مكانك في بريمال ترينينغ.`
+
+Keep the hreflang alternates already wired in the layout (extend per-page if trivial).
 
 ### Template cleanup
 
