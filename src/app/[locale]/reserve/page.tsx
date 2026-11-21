@@ -1,4 +1,5 @@
-import { setRequestLocale } from "next-intl/server";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import Footer from "@/components/layout/Footer";
 import MobileNav from "@/components/layout/MobileNav";
 import Nav from "@/components/layout/Nav";
@@ -9,6 +10,24 @@ import ReserveHeadlineSection from "@/components/sections/ReserveHeadlineSection
 type ReservePageProps = {
   params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({
+  params,
+}: ReservePageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "metadata.reserve" });
+
+  return {
+    title: t("title"),
+    description: t("description"),
+    alternates: {
+      languages: {
+        en: "/en/reserve",
+        ar: "/ar/reserve",
+      },
+    },
+  };
+}
 
 export default async function ReservePage({ params }: ReservePageProps) {
   const { locale } = await params;

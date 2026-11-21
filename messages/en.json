@@ -1,6 +1,15 @@
 {
   "metadata": {
-    "title": "PrimalTraining — Train Hard. Live Better"
+    "title": "PrimalTraining — Train Hard. Live Better",
+    "description": "A gym for the committed. Strength, conditioning, and community classes with expert coaching.",
+    "about": {
+      "title": "About Us — PrimalTraining",
+      "description": "Our story: a training experience rooted in raw strength, functional fitness, and unwavering community support."
+    },
+    "reserve": {
+      "title": "Book a Session — PrimalTraining",
+      "description": "Browse our class types — strength, conditioning, and community classes — and reserve your spot at PrimalTraining."
+    }
   },
   "a11y": {
     "mainNav": "Main navigation",

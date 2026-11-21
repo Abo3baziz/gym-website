@@ -69,6 +69,12 @@ export async function generateMetadata({
 
   return {
     title: t("title"),
+    icons: {
+      icon: [
+        { url: "/icon.svg", type: "image/svg+xml" },
+        { url: "/favicon.ico", sizes: "any" },
+      ],
+    },
     alternates: {
       languages: {
         en: "/en",
