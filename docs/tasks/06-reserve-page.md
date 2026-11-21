@@ -1,4 +1,4 @@
-# Task 05 — Reserve Page
+# Task 06 — Reserve Page
 
 ## Task Information
 
@@ -13,7 +13,7 @@
 ## Technical Instructions
 
 - **Branch:** Create `ui/reserve-page` per the orchestrator's instruction at delegation time. Conventional Commit, e.g. `feat(reserve): implement class booking page`.
-- **Dependencies:** Tasks 01–04 complete.
+- **Dependencies:** Tasks 01–05 complete.
 
 ### Page structure (desktop, 1280px)
 
@@ -50,7 +50,7 @@ Until those are attached, do not start this task.
 - `npm run build` and `npm run lint` pass.
 - `/reserve` renders all blocks with correct copy and type scale at 1280/800/375.
 - Cards fully data-driven.
-- Committed on the branch named at delegation; `PROJECT_PROGRESS.md` task 05 row updated to `done`.
+- Committed on the branch named at delegation; `PROJECT_PROGRESS.md` task 06 row updated to `done`.
 
 ## Agent Instructions
 

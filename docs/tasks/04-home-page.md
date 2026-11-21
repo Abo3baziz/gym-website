@@ -1,4 +1,4 @@
-# Task 03 — Home Page
+# Task 04 — Home Page
 
 ## Task Information
 
@@ -13,7 +13,7 @@
 ## Technical Instructions
 
 - **Branch:** Continue on `ui/project-scaffold-home`. Conventional Commit, e.g. `feat(home): implement home page sections`.
-- **Dependencies:** Tasks 01 and 02 complete.
+- **Dependencies:** Tasks 01–03 complete (i18n foundation must be in place).
 
 ### Page structure (desktop, 1280px)
 
@@ -48,7 +48,7 @@ Until those are attached, do not start this task.
 - `/` renders all eight blocks in order with correct copy, colors, and type scale at 1280px.
 - Tablet and mobile layouts match the attached specs.
 - Keyboard focus order is sensible; links/buttons are real interactive elements.
-- Committed on `ui/project-scaffold-home`; `PROJECT_PROGRESS.md` task 03 row updated to `done`.
+- Committed on `ui/project-scaffold-home`; `PROJECT_PROGRESS.md` task 04 row updated to `done`.
 
 ## Agent Instructions
 

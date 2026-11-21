@@ -93,7 +93,7 @@
 
 ### `src/data/` files
 
-- `classes.ts` — exports `ClassInfo` type and the three classes from the design. Third card's title/text: check `docs/tasks/05-reserve-page.md` for the exact copy of all three cards; if the copy for cards 2 and 3 is not yet recorded there, use card 1's copy for structure and mark `TODO(copy)` — the orchestrator will supply final copy before Task 05.
+- `classes.ts` — exports `ClassInfo` type and the three classes from the design. Third card's title/text: check `docs/tasks/06-reserve-page.md` for the exact copy of all three cards; if the copy for cards 2 and 3 is not yet recorded there, use card 1's copy for structure and mark `TODO(copy)` — the orchestrator will supply final copy before Task 06.
 - `contact.ts` — phone `(203) 555-5555`, email `hello@figma.com`.
 - `socials.ts` — Spotify, LinkedIn, X, Instagram (all `href: "#"` for now).
 - `hours.ts` — the four opening-hours rows above.
@@ -101,7 +101,7 @@
 ## Acceptance Criteria
 
 - `npm run build` and `npm run lint` pass.
-- A temporary scratch page or storybook-style usage is NOT required — components will be visually verified by the orchestrator when composed in Task 03. Type-correct exports and build success are the bar here.
+- A temporary scratch page or storybook-style usage is NOT required — components will be visually verified by the orchestrator when composed in Task 04. Type-correct exports and build success are the bar here.
 - MobileNav: keyboard operable, `aria-expanded` set, Escape closes, focus visible.
 - Reveal: no animation under `prefers-reduced-motion: reduce`, content visible.
 - No placeholder content hardcoded in components — all copy flows from `src/data/`.

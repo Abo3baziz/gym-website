@@ -1,4 +1,4 @@
-# Task 04 — About Page
+# Task 05 — About Page
 
 ## Task Information
 
@@ -13,7 +13,7 @@
 ## Technical Instructions
 
 - **Branch:** Create `ui/about-page` from `ui/project-scaffold-home` (or from `main` after that branch lands — follow the orchestrator's instruction at delegation time). Conventional Commit, e.g. `feat(about): implement about page sections`.
-- **Dependencies:** Tasks 01–03 complete (Home establishes the section conventions).
+- **Dependencies:** Tasks 01–04 complete (Home establishes the section conventions).
 
 ### Page structure (desktop, 1280px)
 
@@ -37,7 +37,7 @@ Until those are attached, do not start this task.
 
 ### General rules
 
-- Same conventions as Task 03 (Reveal usage, exact copy, heading hierarchy).
+- Same conventions as Task 04 (Reveal usage, exact copy, heading hierarchy).
 - Reuse Home's section components where the design repeats a pattern (e.g. the CTA section) rather than duplicating code — extract to `src/components/sections/` with content props if needed.
 
 ## Acceptance Criteria
@@ -45,7 +45,7 @@ Until those are attached, do not start this task.
 - `npm run build` and `npm run lint` pass.
 - `/about` renders all blocks in order with correct copy, colors, and type scale at 1280px, plus tablet/mobile per attached specs.
 - No duplicated section code where the design reuses a pattern.
-- Committed on the branch named at delegation; `PROJECT_PROGRESS.md` task 04 row updated to `done`.
+- Committed on the branch named at delegation; `PROJECT_PROGRESS.md` task 05 row updated to `done`.
 
 ## Agent Instructions
 

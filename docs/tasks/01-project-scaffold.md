@@ -25,7 +25,7 @@
   - `src/app/globals.css` — Tailwind v4 (`@import "tailwindcss";`) with an `@theme inline` block defining at minimum:
     - `--color-surface: #E9ECFF;` `--color-accent: #808CFD;` `--color-ink: #000000;` `--color-paper: #FFFFFF;`
     - `--font-heading: var(--font-anek-tamil);` `--font-body: var(--font-geist);` `--font-mono: var(--font-geist-mono);` `--font-logo: var(--font-instrument-sans);`
-  - `src/app/page.tsx` — temporary placeholder rendering the text `Home` (replaced in Task 03).
+  - `src/app/page.tsx` — temporary placeholder rendering the text `Home` (replaced in Task 04; moved under `[locale]` by Task 03).
   - Empty directories with `.gitkeep`: `src/components/layout/`, `src/components/ui/`, `src/components/sections/`, `src/data/`.
 - **Constraints:**
   - Do not modify `AGENTS.md`, `PROJECT_CONTEXT.md`, `PROJECT_PROGRESS.md`, `README.md`, or `.gitignore` (appending lines is allowed if the scaffold genuinely needs one; never remove the `Gym-website-design.penpot` ignore entry).

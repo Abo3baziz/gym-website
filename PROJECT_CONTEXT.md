@@ -23,6 +23,15 @@ The design source of truth is `Gym-website-design.penpot`, which is intentionall
 | Animation | CSS transitions + a small Intersection Observer reveal utility. No animation library. |
 | Content | Local TS data files in `src/data/` |
 | Interactivity | UI-only. "reserve your spot" buttons have no click behavior yet. |
+| i18n | `next-intl` — bilingual English/Arabic, subpath locales `/en` + `/ar`, middleware locale redirect, standard RTL mirroring, hreflang alternates |
+
+## Languages
+
+The site is bilingual:
+
+- **English** — the Penpot design's language; visual source of truth.
+- **Arabic** — RTL, standard layout mirroring. The Penpot file has no Arabic boards; Arabic pages are the same layout mirrored, with copy from `messages/ar.json` (drafted by the orchestrator, pending maintainer review).
+- Arabic font pairing: **Lalezar** for headings, **IBM Plex Sans Arabic** for body/UI (replacing Geist Mono's role). Latin fonts apply only to English pages. The `PrimalTraining` wordmark and logo marks stay Latin in both locales. Western digits everywhere (`5:00 – 23:00`).
 
 ## Design system (from Penpot "Styles" board)
 

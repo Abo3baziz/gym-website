@@ -1,6 +1,6 @@
 # PROJECT_PROGRESS.md
 
-Status: planning complete, implementation starting.
+Status: planning complete; bilingual scope added; implementation in progress.
 
 ## Decisions (settled with maintainer)
 
@@ -13,26 +13,31 @@ Status: planning complete, implementation starting.
 - Deployment target: Vercel.
 - `Gym-website-design.penpot` is gitignored, never committed.
 - Implementation model: DeepSeek V4.1 Flash (free tier, high effort; switch to paid tier if rate-limited).
-- Staged PRs: scaffold+components+Home, then About, then Reserve.
+- Staged PRs: scaffold+components+i18n+Home, then About, then Reserve, then polish.
+- **Bilingual EN + AR** via `next-intl`: subpath locales `/en` + `/ar`, middleware redirect by browser language (default `en`), standard RTL mirroring, `hreflang` alternates.
+- Arabic fonts: Lalezar (headings) + IBM Plex Sans Arabic (body/UI). Latin wordmark stays `PrimalTraining` in both locales; Western digits everywhere.
+- Arabic copy: drafted by the orchestrator (embedded in `docs/tasks/03-i18n-foundation.md`), pending maintainer review — edit directly in `messages/ar.json`.
 
 ## Task status
 
 | # | Task | Status |
 |---|---|---|
 | 01 | Project scaffold | done — reviewed by orchestrator (build + lint verified); Next 15.5.29 chosen over 16.x because the 16.x template dropped `@tailwindcss/postcss` |
-| 02 | Core components (Nav, MobileNav, Footer, Button, ClassCard, Reveal) + data files | done |
-| 03 | Home page | pending |
-| 04 | About page | pending |
-| 05 | Reserve page | pending |
-| 06 | Final polish (monogram favicon, per-page metadata, remove unused template assets) | pending — task file to be added before start |
+| 02 | Core components (Nav, MobileNav, Footer, Button, ClassCard, Reveal) + data files | done — reviewed by orchestrator (build + lint verified); ambiguity calls: 768px nav breakpoint, mobile menu closed by default, interim mobile footer spacing pending tablet/mobile specs |
+| 03 | i18n foundation (next-intl, EN + AR, RTL, Arabic fonts, switcher) | in progress |
+| 04 | Home page (bilingual) | pending |
+| 05 | About page (bilingual) | pending |
+| 06 | Reserve page (bilingual) | pending |
+| 07 | Final polish (monogram favicon, per-page metadata, remove unused template assets) | pending |
 
 ## Branches
 
 - `main` — bootstrap only.
 - `docs/project-planning` — context, progress, and task files. Implementation branches cut from here.
-- `ui/project-scaffold-home` — tasks 01–03 (scaffold, components, Home page).
+- `ui/project-scaffold-home` — tasks 01–04 (scaffold, components, i18n foundation, Home page).
 
 ## Known gaps
 
 - No GitHub remote yet; PRs will be opened once the maintainer adds one.
-- Tasks 03–05 receive their image exports and final section measurements from the orchestrator immediately before delegation.
+- Arabic copy for the About and Reserve pages is drafted when those tasks' EN copy is finalized (before tasks 05/06 start).
+- Tasks 04–06 receive their image exports and final section measurements from the orchestrator immediately before delegation.
