@@ -1,6 +1,6 @@
 # PROJECT_PROGRESS.md
 
-Status: planning complete; bilingual scope added; implementation in progress.
+Status: implementation complete — all tasks built, delegated to DeepSeek V4.1 Flash, and reviewed by the orchestrator. Open items: maintainer review of Arabic copy, real reconnect photo export, GitHub remote + PR, Vercel deployment.
 
 ## Decisions (settled with maintainer)
 
@@ -28,7 +28,7 @@ Status: planning complete; bilingual scope added; implementation in progress.
 | 04 | Home page (bilingual) | done — reviewed by orchestrator (build + lint verified). Accepted deviations: tablet section heights flow to content where the Penpot boards carried overflow artifacts; agent-authored Arabic image-alt strings pending maintainer review. Three defects spun into Task 08 |
 | 05 | About page (bilingual) | done — reviewed by orchestrator (build + lint verified; CTA refactor proven byte-identical on Home). One fidelity gap found vs Penpot and folded into Task 06: the vision text panel must be accent `#808CFD` (design shows black text on periwinkle), not surface. Reconnect image is a gray placeholder pending the real export |
 | 06 | Reserve page (bilingual) | done — reviewed by orchestrator (build + lint verified; CTA key flexibility proven byte-identical on Home + About; vision panel accent fix verified; card copy final in both catalogs). Known dev-only issue deferred to Task 07: `public/favicon.ico` conflicts with template `src/app/favicon.ico` |
-| 07 | Final polish (favicon wiring incl. conflict fix, per-page metadata, remove unused template assets) | done — brand icons wired via `[locale]` layout metadata (`/icon.svg` + ICO fallback); template `src/app/favicon.ico` removed, `/favicon.ico` now 200; per-page titles/descriptions in EN + AR with per-page hreflang; template SVGs deleted. Build, lint, and six-route dev checks (metadata, icons, assets, 320px overflow) passed; awaiting orchestrator review |
+| 07 | Final polish (favicon wiring incl. conflict fix, per-page metadata, remove unused template assets) | done — reviewed by orchestrator (build + lint verified; full six-route × two-locale matrix confirmed: titles, descriptions, favicon 200s, hreflang, no console errors, no 320px overflow) |
 | 08 | Shared component fixes (Button focus ring on accent band, footer 320px overflow, LTR brand lockups in RTL) | done — per-variant focus outlines, fluid footer wordmark (30px at 320, 52.43px at ≥768), LTR lockups in Nav/MobileNav/Footer |
 
 ## Branches
