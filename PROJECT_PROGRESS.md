@@ -19,11 +19,12 @@ Status: planning complete, implementation starting.
 
 | # | Task | Status |
 |---|---|---|
-| 01 | Project scaffold | done |
-| 02 | Core components (Nav, MobileNav, Footer, Button, ClassCard, Reveal) + data files | pending |
+| 01 | Project scaffold | done — reviewed by orchestrator (build + lint verified); Next 15.5.29 chosen over 16.x because the 16.x template dropped `@tailwindcss/postcss` |
+| 02 | Core components (Nav, MobileNav, Footer, Button, ClassCard, Reveal) + data files | in progress |
 | 03 | Home page | pending |
 | 04 | About page | pending |
 | 05 | Reserve page | pending |
+| 06 | Final polish (monogram favicon, per-page metadata, remove unused template assets) | pending — task file to be added before start |
 
 ## Branches
 

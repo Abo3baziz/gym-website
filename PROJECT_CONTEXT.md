@@ -16,7 +16,7 @@ The design source of truth is `Gym-website-design.penpot`, which is intentionall
 
 | Area | Choice |
 |---|---|
-| Framework | Next.js (App Router) with static-capable output, deployed to Vercel |
+| Framework | Next.js 15.5 (App Router, Turbopack) with static-capable output, deployed to Vercel |
 | Language | TypeScript |
 | Styling | Tailwind CSS v4, design tokens defined in `src/app/globals.css` via `@theme` |
 | Fonts | `next/font/google`: Anek Tamil, Geist, Geist Mono, Instrument Sans |
