@@ -26,7 +26,7 @@ Status: planning complete; bilingual scope added; implementation in progress.
 | 02 | Core components (Nav, MobileNav, Footer, Button, ClassCard, Reveal) + data files | done — reviewed by orchestrator (build + lint verified); ambiguity calls: 768px nav breakpoint, mobile menu closed by default, interim mobile footer spacing pending tablet/mobile specs |
 | 03 | i18n foundation (next-intl, EN + AR, RTL, Arabic fonts, switcher) | done — reviewed by orchestrator (build + lint verified; catalogs match the contract incl. Arabic drafts; SSG `/en` + `/ar`) |
 | 04 | Home page (bilingual) | done — reviewed by orchestrator (build + lint verified). Accepted deviations: tablet section heights flow to content where the Penpot boards carried overflow artifacts; agent-authored Arabic image-alt strings pending maintainer review. Three defects spun into Task 08 |
-| 05 | About page (bilingual) | pending — awaiting About section extraction + the missing full-width image |
+| 05 | About page (bilingual) | done — build + lint verified; static `/en/about` + `/ar/about`, alternating split sections, full-bleed reconnect band, surface CTA with primary button; CTA refactor leaves Home output unchanged |
 | 06 | Reserve page (bilingual) | pending |
 | 07 | Final polish (monogram favicon, per-page metadata, remove unused template assets) | pending |
 | 08 | Shared component fixes (Button focus ring on accent band, footer 320px overflow, LTR brand lockups in RTL) | done — per-variant focus outlines, fluid footer wordmark (30px at 320, 52.43px at ≥768), LTR lockups in Nav/MobileNav/Footer |

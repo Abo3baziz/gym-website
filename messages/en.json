@@ -9,6 +9,11 @@
     "closeMenu": "Close menu",
     "languageSwitcher": "Language"
   },
+  "imageAlt": {
+    "aboutHeader": "Two athletes fist-bumping beside a barbell on the gym floor",
+    "aboutOpenGym": "Athlete gripping a barbell during a strength session",
+    "aboutReconnect": "Members training together in the gym"
+  },
   "nav": {
     "home": "Home",
     "about": "About",
@@ -67,7 +72,19 @@
     }
   },
   "about": {
-    "title": "ABOUT US"
+    "title": "ABOUT US",
+    "vision": {
+      "eyebrow": "OUR VISION",
+      "title": "Tap into Your Primal Power. Forge a Stronger You.",
+      "paragraph": "Primal Training is committed to delivering a training experience rooted in raw strength, functional fitness, and unwavering community support. We empower our members to tap into their primal power, achieve their goals, and live a life of strength, resilience, and unwavering determination."
+    },
+    "openGym": {
+      "title": "DYNAMIC OPEN GYM",
+      "paragraph": "At Primal Training, we strip away the fluff and focus on the fundamentals. Our expert coaches guide you through intense, functional workouts designed to build raw strength, resilience, and a body capable of anything."
+    },
+    "reconnect": {
+      "title": "We've created a space where you can reconnect with your primal self."
+    }
   },
   "reserve": {
     "title": "BOOK A SESSION"
