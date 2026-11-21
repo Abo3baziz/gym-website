@@ -16,7 +16,7 @@
 
 ### Favicon
 
-Replace the Next template `favicon.ico` with a monogram derived from the logo mark (the circle-plus-bar "P" mark from the Nav). The orchestrator supplies the rendered `favicon.ico` (and an `icon.svg`) before this task starts; if not yet supplied, stop and report.
+Replace the Next template `favicon.ico` wiring: the orchestrator has supplied `public/icon.svg` (the brand mark on a lavender rounded square, derived from the Penpot vector) and `public/favicon.ico` (32×32 ICO). Wire both via the `[locale]` layout metadata `icons` config (`icon: "/icon.svg"` plus the ICO fallback) so every page in every locale carries them.
 
 ### Per-page metadata
 
