@@ -14,7 +14,7 @@ export default function ClassCard({ classInfo }: ClassCardProps) {
 
   return (
     <article className="flex h-full flex-col bg-surface p-[30px]">
-      <h3 className="font-heading text-[45px] font-bold uppercase leading-[0.91] tracking-[-1.35px] text-ink">
+      <h3 className="font-heading text-[clamp(2rem,2.5vw_+_0.8125rem,2.8125rem)] font-bold uppercase leading-[0.91] tracking-[-0.03em] text-ink">
         {classInfo.title}
       </h3>
       <div className="mt-[25px] flex flex-col gap-[25px]">
@@ -23,7 +23,7 @@ export default function ClassCard({ classInfo }: ClassCardProps) {
         <p className={bodyTextClasses}>{classInfo.description}</p>
       </div>
       <div className="mt-auto pt-[30px]">
-        <Button href="/reserve" variant="primary">
+        <Button href="#" variant="primary">
           {t("reserve")}
         </Button>
       </div>

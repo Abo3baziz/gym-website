@@ -9,6 +9,7 @@ export default function AboutVisionSection() {
   return (
     <AboutSplitSection
       imageSide="right"
+      panelBackground="accent"
       imageSrc="/images/about-header.png"
       imageAlt={tAlt("aboutHeader")}
       imageSizes="(min-width: 1280px) 427px, (min-width: 768px) 50vw, 100vw"

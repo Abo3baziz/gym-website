@@ -9,6 +9,7 @@ export default function AboutOpenGymSection() {
   return (
     <AboutSplitSection
       imageSide="left"
+      panelBackground="surface"
       imageSrc="/images/about-open-gym.png"
       imageAlt={tAlt("aboutOpenGym")}
       imageSizes="(min-width: 1280px) 853px, (min-width: 768px) 50vw, 100vw"
