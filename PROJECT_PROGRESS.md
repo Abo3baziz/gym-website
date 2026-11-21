@@ -25,10 +25,11 @@ Status: planning complete; bilingual scope added; implementation in progress.
 | 01 | Project scaffold | done — reviewed by orchestrator (build + lint verified); Next 15.5.29 chosen over 16.x because the 16.x template dropped `@tailwindcss/postcss` |
 | 02 | Core components (Nav, MobileNav, Footer, Button, ClassCard, Reveal) + data files | done — reviewed by orchestrator (build + lint verified); ambiguity calls: 768px nav breakpoint, mobile menu closed by default, interim mobile footer spacing pending tablet/mobile specs |
 | 03 | i18n foundation (next-intl, EN + AR, RTL, Arabic fonts, switcher) | done — reviewed by orchestrator (build + lint verified; catalogs match the contract incl. Arabic drafts; SSG `/en` + `/ar`) |
-| 04 | Home page (bilingual) | done — build + lint verified; eight blocks with black Guided-by and accent CTA bands, fluid H1, stacked/side-by-side responsive layouts, EN + AR |
-| 05 | About page (bilingual) | pending |
+| 04 | Home page (bilingual) | done — reviewed by orchestrator (build + lint verified). Accepted deviations: tablet section heights flow to content where the Penpot boards carried overflow artifacts; agent-authored Arabic image-alt strings pending maintainer review. Three defects spun into Task 08 |
+| 05 | About page (bilingual) | pending — awaiting About section extraction + the missing full-width image |
 | 06 | Reserve page (bilingual) | pending |
 | 07 | Final polish (monogram favicon, per-page metadata, remove unused template assets) | pending |
+| 08 | Shared component fixes (Button focus ring on accent band, footer 320px overflow, LTR brand lockups in RTL) | pending |
 
 ## Branches
 
