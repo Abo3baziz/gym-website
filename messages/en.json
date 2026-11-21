@@ -31,11 +31,15 @@
       "eyebrow": "FOR THE COMMITTED",
       "title": "Train Hard. Live Better",
       "paragraph": "Train like an athlete with top-tier equipment and expert programming. Whether you're building muscle or breaking PRs, we help you push past limits.",
-      "link": "About us"
+      "link": "About us",
+      "imageAlt": "Athlete performing box jumps in a gym"
     },
     "guidedBy": {
       "title": "Guided by experts",
-      "paragraph": "We believe in creating a positive environment where you can thrive. We're here to help you achieve your goals and unlock your full potential."
+      "paragraph": "We believe in creating a positive environment where you can thrive. We're here to help you achieve your goals and unlock your full potential.",
+      "dynamicTitle": "DYNAMIC OPEN GYM",
+      "dynamicParagraph": "Our facility is the optimal environment for strength training and performance, fully equipped with top-of-the-line tools, ample training areas, and a focus on functional movement.",
+      "imageAlt": "Athlete training with a battle rope"
     },
     "community": "Join the COMMUNITY",
     "discover": {
@@ -54,7 +58,8 @@
           "paragraph": "A community that pushes you to be your best."
         }
       ],
-      "link": "View classes"
+      "link": "View classes",
+      "imageAlt": "Group barbell squat class"
     },
     "cta": {
       "eyebrow": "WHAT WE BELIEVE IN",
