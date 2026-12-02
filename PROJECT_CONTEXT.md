@@ -21,6 +21,7 @@ The design source of truth is `Gym-website-design.penpot`, which is intentionall
 | Styling | Tailwind CSS v4, design tokens defined in `src/app/globals.css` via `@theme` |
 | Fonts | `next/font/google`: Anek Tamil, Geist, Geist Mono, Instrument Sans |
 | Animation | CSS transitions/keyframes + a small Intersection Observer reveal utility. No animation library. |
+| 3D loader | three.js, dynamically imported for the first-load dumbbell overlay |
 | Content | Local TS data files in `src/data/` |
 | Interactivity | UI-only. "reserve your spot" buttons have no click behavior yet. |
 | i18n | `next-intl` — bilingual English/Arabic, subpath locales `/en` + `/ar`, middleware locale redirect, standard RTL mirroring, hreflang alternates |
@@ -93,7 +94,7 @@ src/
 │   ├── robots.ts
 │   └── sitemap.ts
 ├── components/
-│   ├── layout/           # Nav, MobileNav, Footer
+│   ├── layout/           # Nav, MobileNav, Footer, LoadingScreen
 │   ├── ui/               # Button, ClassCard, Reveal
 │   └── sections/         # page sections (Hero, CTA, etc.)
 ├── data/                 # classes.ts, contact.ts, hours.ts, socials.ts

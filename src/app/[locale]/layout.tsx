@@ -10,6 +10,7 @@ import {
   Instrument_Sans,
   Lalezar,
 } from "next/font/google";
+import LoadingScreen from "@/components/layout/LoadingScreen";
 import { routing } from "@/i18n/routing";
 import { siteName, siteUrl } from "@/lib/site";
 import "../globals.css";
@@ -134,8 +135,9 @@ export default async function LocaleLayout({
           {tA11y("skipToContent")}
         </a>
         <noscript>
-          <style>{`.reveal { opacity: 1 !important; transform: none !important; }`}</style>
+          <style>{`.reveal { opacity: 1 !important; transform: none !important; } .loading-screen { display: none !important; }`}</style>
         </noscript>
+        <LoadingScreen label={tA11y("loading")} />
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>
