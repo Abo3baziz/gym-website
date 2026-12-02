@@ -1,6 +1,6 @@
 # PROJECT_PROGRESS.md
 
-Status: implementation complete — all tasks built, delegated to DeepSeek V4.1 Flash, and reviewed by the orchestrator. Open items: maintainer review of Arabic copy, real reconnect photo export, GitHub remote + PR, Vercel deployment.
+Status: implementation complete — tasks 01–09 built and verified; tasks 01–08 reviewed by the orchestrator. Open items: maintainer review of Arabic copy, real reconnect photo export, GitHub remote + PR, Vercel deployment.
 
 ## Decisions (settled with maintainer)
 
@@ -11,6 +11,7 @@ Status: implementation complete — all tasks built, delegated to DeepSeek V4.1 
 - "reserve your spot" buttons are UI-only for now.
 - Fidelity: pixel-faithful layout/type/color plus tasteful hovers and scroll reveals.
 - Deployment target: Vercel.
+- Canonical/OG URLs use `NEXT_PUBLIC_SITE_URL` when set, otherwise Vercel's production URL; local builds fall back to `http://localhost:3000`.
 - `Gym-website-design.penpot` is gitignored, never committed.
 - Implementation model: DeepSeek V4.1 Flash (free tier, high effort; switch to paid tier if rate-limited).
 - Staged PRs: scaffold+components+i18n+Home, then About, then Reserve, then polish.
@@ -30,15 +31,17 @@ Status: implementation complete — all tasks built, delegated to DeepSeek V4.1 
 | 06 | Reserve page (bilingual) | done — reviewed by orchestrator (build + lint verified; CTA key flexibility proven byte-identical on Home + About; vision panel accent fix verified; card copy final in both catalogs). Known dev-only issue deferred to Task 07: `public/favicon.ico` conflicts with template `src/app/favicon.ico` |
 | 07 | Final polish (favicon wiring incl. conflict fix, per-page metadata, remove unused template assets) | done — reviewed by orchestrator (build + lint verified; full six-route × two-locale matrix confirmed: titles, descriptions, favicon 200s, hreflang, no console errors, no 320px overflow) |
 | 08 | Shared component fixes (Button focus ring on accent band, footer 320px overflow, LTR brand lockups in RTL) | done — per-variant focus outlines, fluid footer wordmark (30px at 320, 52.43px at ≥768), LTR lockups in Nav/MobileNav/Footer |
+| 09 | Motion and metadata polish (intro/staggered reveals, animated mobile menu, arrow buttons, OG/Twitter, canonical/hreflang, icons, manifest, robots, sitemap) | done — build + lint verified; reduced-motion and JS-disabled checks; 320px routes and 768/1440 nav verified in both locales |
 
 ## Branches
 
 - `main` — bootstrap only.
 - `docs/project-planning` — context, progress, and task files. Implementation branches cut from here.
-- `ui/project-scaffold-home` — tasks 01–04 (scaffold, components, i18n foundation, Home page).
+- `ui/project-scaffold-home` — tasks 01–08 (scaffold, components, i18n, all three pages, component fixes).
+- `ui/polish-animations-metadata` — task 09 (motion, social metadata, crawl files, a11y polish).
 
 ## Known gaps
 
 - No GitHub remote yet; PRs will be opened once the maintainer adds one.
-- Arabic copy for the About and Reserve pages is drafted when those tasks' EN copy is finalized (before tasks 05/06 start).
-- Tasks 04–06 receive their image exports and final section measurements from the orchestrator immediately before delegation.
+- Arabic copy is drafted and pending maintainer review.
+- The About reconnect section still uses the gray placeholder until the real photo export is supplied.

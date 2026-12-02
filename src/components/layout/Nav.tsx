@@ -41,13 +41,13 @@ export default function Nav() {
           <LogoMark />
           <span className="font-logo text-[20px] font-bold">PrimalTraining</span>
         </Link>
-        <div className="flex items-center gap-[60px]">
+        <div className="flex items-center gap-10 lg:gap-[60px]">
           <LocaleSwitcher />
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="font-mono text-[15px] uppercase leading-[1.1] tracking-[-0.15px] text-ink transition-opacity hover:opacity-70"
+              className="link-underline font-mono text-[15px] uppercase leading-[1.1] tracking-[-0.15px] text-ink"
             >
               {t(link.labelKey)}
             </Link>

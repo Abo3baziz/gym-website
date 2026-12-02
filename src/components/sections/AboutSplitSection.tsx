@@ -40,10 +40,12 @@ export default function AboutSplitSection({
         >
           <Reveal className="flex flex-col gap-5">{children}</Reveal>
         </div>
-        <div
-          className={`relative w-full ${imageAspectClass} md:aspect-auto md:h-auto ${
+        <Reveal
+          className={`relative w-full overflow-hidden ${imageAspectClass} md:aspect-auto md:h-auto ${
             imageFirst ? "md:order-first" : ""
           }`}
+          delay={80}
+          direction="none"
         >
           <Image
             src={imageSrc}
@@ -52,7 +54,7 @@ export default function AboutSplitSection({
             sizes={imageSizes}
             className="object-cover"
           />
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -20,10 +20,11 @@ The design source of truth is `Gym-website-design.penpot`, which is intentionall
 | Language | TypeScript |
 | Styling | Tailwind CSS v4, design tokens defined in `src/app/globals.css` via `@theme` |
 | Fonts | `next/font/google`: Anek Tamil, Geist, Geist Mono, Instrument Sans |
-| Animation | CSS transitions + a small Intersection Observer reveal utility. No animation library. |
+| Animation | CSS transitions/keyframes + a small Intersection Observer reveal utility. No animation library. |
 | Content | Local TS data files in `src/data/` |
 | Interactivity | UI-only. "reserve your spot" buttons have no click behavior yet. |
 | i18n | `next-intl` — bilingual English/Arabic, subpath locales `/en` + `/ar`, middleware locale redirect, standard RTL mirroring, hreflang alternates |
+| Metadata | Per-page canonical/OG/Twitter/hreflang helpers, manifest, robots, sitemap |
 
 ## Languages
 
@@ -82,19 +83,35 @@ Penpot contains three fully-designed breakpoints per page. These are the spec �
 ```
 src/
 ├── app/
-│   ├── layout.tsx        # fonts, metadata, shared Nav + Footer
-│   ├── globals.css       # Tailwind v4 @theme tokens
-│   ├── page.tsx          # Home
-│   ├── about/page.tsx
-│   └── reserve/page.tsx
+│   ├── [locale]/
+│   │   ├── layout.tsx    # fonts, metadata, skip link
+│   │   ├── page.tsx      # Home
+│   │   ├── about/page.tsx
+│   │   └── reserve/page.tsx
+│   ├── globals.css       # Tailwind v4 @theme tokens + motion utilities
+│   ├── manifest.ts       # web app manifest
+│   ├── robots.ts
+│   └── sitemap.ts
 ├── components/
 │   ├── layout/           # Nav, MobileNav, Footer
 │   ├── ui/               # Button, ClassCard, Reveal
-│   └── sections/          # page sections (Hero, CTA, etc.)
-└── data/                 # classes.ts, contact.ts, socials.ts
+│   └── sections/         # page sections (Hero, CTA, etc.)
+├── data/                 # classes.ts, contact.ts, hours.ts, socials.ts
+├── i18n/                 # routing, request config, navigation
+├── lib/                  # site URL and per-page metadata helpers
+└── middleware.ts
 public/images/            # exported from Penpot
+public/og.png             # 1200×630 social card
+public/icons/             # manifest icons
+messages/                 # en.json, ar.json
 docs/tasks/               # implementation task files
 ```
+
+## Metadata
+
+`src/lib/site.ts` resolves the absolute site URL from `NEXT_PUBLIC_SITE_URL`, Vercel's `VERCEL_PROJECT_PRODUCTION_URL`, or `http://localhost:3000`. `src/lib/metadata.ts` builds canonical URLs, `hreflang` alternates (with `x-default`), Open Graph, and Twitter metadata for each page. `manifest.ts`, `robots.ts`, and `sitemap.ts` are generated at build time.
+
+Motion uses CSS keyframes for above-the-fold entrances and `Reveal` for scroll-triggered sections. Both respect `prefers-reduced-motion`; `Reveal` content remains visible without JavaScript.
 
 ## Workflow conventions
 

@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import Reveal from "@/components/ui/Reveal";
 import { contact } from "@/data/contact";
 import { openingHours } from "@/data/hours";
 import { socials } from "@/data/socials";
@@ -34,17 +35,22 @@ export default function Footer() {
   return (
     <footer className="w-full bg-surface px-5 pb-[50px] pt-[27px]">
       <div className="mx-auto w-full max-w-[1240px]">
-        <div
-          dir="ltr"
-          className="flex flex-col items-start gap-6 md:flex-row md:items-center"
-        >
-          <FooterMark />
-          <span className="font-logo text-[clamp(1.875rem,5.007vw_+_0.874rem,3.276875rem)] font-bold leading-none tracking-[-0.05em] text-ink">
-            PrimalTraining
-          </span>
-        </div>
+        <Reveal>
+          <div
+            dir="ltr"
+            className="flex flex-col items-start gap-6 md:flex-row md:items-center"
+          >
+            <FooterMark />
+            <span className="font-logo text-[clamp(1.875rem,5.007vw_+_0.874rem,3.276875rem)] font-bold leading-none tracking-[-0.05em] text-ink">
+              PrimalTraining
+            </span>
+          </div>
+        </Reveal>
 
-        <div className="mt-16 grid grid-cols-1 gap-10 md:mt-[169px] md:grid-cols-3">
+        <Reveal
+          className="mt-16 grid grid-cols-1 gap-10 md:mt-[169px] md:grid-cols-3"
+          delay={80}
+        >
           <section>
             <h2 className={sectionHeadingClasses}>{t("contact")}</h2>
             <ul className="mt-[25px] space-y-1">
@@ -76,7 +82,7 @@ export default function Footer() {
                   <a
                     href={social.href}
                     rel="noopener"
-                    className={`${detailTextClasses} transition-opacity hover:opacity-70`}
+                    className={`${detailTextClasses} link-underline`}
                   >
                     {social.label}
                   </a>
@@ -84,7 +90,7 @@ export default function Footer() {
               ))}
             </ul>
           </section>
-        </div>
+        </Reveal>
       </div>
     </footer>
   );

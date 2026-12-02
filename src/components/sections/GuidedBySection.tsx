@@ -18,13 +18,17 @@ export default function GuidedBySection() {
             <p className={bodyTextClasses}>{t("paragraph")}</p>
           </article>
         </Reveal>
-        <Reveal className="order-3 md:order-none">
+        <Reveal className="order-3 md:order-none" delay={90}>
           <article className="flex h-full flex-col gap-5 bg-surface p-5 xl:ps-[66px]">
             <Heading level={2}>{t("dynamicTitle")}</Heading>
             <p className={bodyTextClasses}>{t("dynamicParagraph")}</p>
           </article>
         </Reveal>
-        <div className="relative order-1 h-[479px] w-full md:order-none md:h-auto">
+        <Reveal
+          className="relative order-1 h-[479px] w-full overflow-hidden md:order-none md:h-auto"
+          delay={180}
+          direction="none"
+        >
           <Image
             src="/images/guided-by.png"
             alt={t("imageAlt")}
@@ -32,7 +36,7 @@ export default function GuidedBySection() {
             sizes="(min-width: 1280px) 427px, (min-width: 768px) 33vw, 100vw"
             className="object-cover"
           />
-        </div>
+        </Reveal>
       </div>
     </section>
   );

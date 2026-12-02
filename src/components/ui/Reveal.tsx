@@ -1,13 +1,28 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+
+type RevealDirection = "up" | "down" | "left" | "right" | "none";
 
 type RevealProps = {
   children: ReactNode;
   className?: string;
+  delay?: number;
+  direction?: RevealDirection;
 };
 
-export default function Reveal({ children, className }: RevealProps) {
+export default function Reveal({
+  children,
+  className,
+  delay = 0,
+  direction = "up",
+}: RevealProps) {
   const elementRef = useRef<HTMLDivElement>(null);
   const [revealed, setRevealed] = useState(false);
 
@@ -30,7 +45,7 @@ export default function Reveal({ children, className }: RevealProps) {
           observer.disconnect();
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
     );
 
     observer.observe(element);
@@ -44,8 +59,18 @@ export default function Reveal({ children, className }: RevealProps) {
     .filter(Boolean)
     .join(" ");
 
+  const style =
+    delay > 0
+      ? ({ "--reveal-delay": `${delay}ms` } as CSSProperties)
+      : undefined;
+
   return (
-    <div ref={elementRef} className={classes}>
+    <div
+      ref={elementRef}
+      className={classes}
+      data-direction={direction}
+      style={style}
+    >
       {children}
     </div>
   );

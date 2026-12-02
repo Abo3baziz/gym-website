@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import Footer from "@/components/layout/Footer";
 import MobileNav from "@/components/layout/MobileNav";
 import Nav from "@/components/layout/Nav";
 import CallToActionSection from "@/components/sections/CallToActionSection";
 import ReserveClassesSection from "@/components/sections/ReserveClassesSection";
 import ReserveHeadlineSection from "@/components/sections/ReserveHeadlineSection";
+import { createPageMetadata } from "@/lib/metadata";
 
 type ReservePageProps = {
   params: Promise<{ locale: string }>;
@@ -15,18 +16,8 @@ export async function generateMetadata({
   params,
 }: ReservePageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "metadata.reserve" });
 
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      languages: {
-        en: "/en/reserve",
-        ar: "/ar/reserve",
-      },
-    },
-  };
+  return createPageMetadata(locale, "reserve");
 }
 
 export default async function ReservePage({ params }: ReservePageProps) {
@@ -37,7 +28,7 @@ export default async function ReservePage({ params }: ReservePageProps) {
     <>
       <Nav />
       <MobileNav />
-      <main>
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <ReserveHeadlineSection />
         {/* Card buttons stay inert (`href="#"`) until the booking flow is decided. */}
         <ReserveClassesSection />

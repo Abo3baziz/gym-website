@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import Footer from "@/components/layout/Footer";
 import MobileNav from "@/components/layout/MobileNav";
 import Nav from "@/components/layout/Nav";
@@ -9,6 +9,7 @@ import DiscoverSection from "@/components/sections/DiscoverSection";
 import GuidedBySection from "@/components/sections/GuidedBySection";
 import HeroHeadlineSection from "@/components/sections/HeroHeadlineSection";
 import HeroSection from "@/components/sections/HeroSection";
+import { createPageMetadata } from "@/lib/metadata";
 
 type HomePageProps = {
   params: Promise<{ locale: string }>;
@@ -18,11 +19,8 @@ export async function generateMetadata({
   params,
 }: HomePageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "metadata" });
 
-  return {
-    description: t("description"),
-  };
+  return createPageMetadata(locale, "home");
 }
 
 export default async function HomePage({ params }: HomePageProps) {
@@ -33,7 +31,7 @@ export default async function HomePage({ params }: HomePageProps) {
     <>
       <Nav />
       <MobileNav />
-      <main>
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <HeroSection />
         <HeroHeadlineSection />
         <GuidedBySection />

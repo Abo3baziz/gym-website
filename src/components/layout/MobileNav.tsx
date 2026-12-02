@@ -55,6 +55,21 @@ export default function MobileNav() {
     };
   }, [open]);
 
+  useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 768px)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setOpen(false);
+      }
+    };
+
+    desktopQuery.addEventListener("change", closeOnDesktop);
+
+    return () => {
+      desktopQuery.removeEventListener("change", closeOnDesktop);
+    };
+  }, []);
+
   return (
     <header className="w-full bg-surface px-5 md:hidden">
       <div className="flex h-[81px] items-center justify-between">
@@ -85,23 +100,33 @@ export default function MobileNav() {
           </svg>
         </button>
       </div>
-      <div id="mobile-nav-menu" hidden={!open} className="pb-8 pt-2">
-        <nav aria-label={tA11y("mobileNav")}>
-          <ul className="flex flex-col gap-6">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="font-mono text-[30px] uppercase leading-[1.1] text-ink transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  {t(link.labelKey)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <LocaleSwitcher className="mt-8" onNavigate={() => setOpen(false)} />
+      <div
+        id="mobile-nav-menu"
+        data-open={open}
+        aria-hidden={!open}
+        inert={!open}
+        className="mobile-menu"
+      >
+        <div className="mobile-menu-inner">
+          <div className="pb-8 pt-2">
+            <nav aria-label={tA11y("mobileNav")}>
+              <ul className="flex flex-col gap-6">
+                {navLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      className="link-underline font-mono text-[30px] uppercase leading-[1.1] text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      {t(link.labelKey)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <LocaleSwitcher className="mt-8" onNavigate={() => setOpen(false)} />
+          </div>
+        </div>
       </div>
     </header>
   );
