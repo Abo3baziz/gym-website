@@ -235,21 +235,21 @@ function LoaderScene({ onReady }: LoaderSceneProps) {
           const half = thickness / 2;
           const innerRadius = 0.115;
           const points = [
-            new THREE.Vector2(innerRadius, half * 0.55),
-            new THREE.Vector2(innerRadius + 0.045, half * 0.86),
-            new THREE.Vector2(radius * 0.38, half * 0.98),
-            new THREE.Vector2(radius * 0.74, half * 0.9),
-            new THREE.Vector2(radius * 0.9, half * 0.65),
-            new THREE.Vector2(radius * 0.98, half * 0.3),
-            new THREE.Vector2(radius, half * 0.08),
-            new THREE.Vector2(radius, -half * 0.08),
-            new THREE.Vector2(radius * 0.98, -half * 0.3),
-            new THREE.Vector2(radius * 0.9, -half * 0.65),
-            new THREE.Vector2(radius * 0.74, -half * 0.9),
-            new THREE.Vector2(radius * 0.38, -half * 0.98),
-            new THREE.Vector2(innerRadius + 0.045, -half * 0.86),
-            new THREE.Vector2(innerRadius, -half * 0.55),
-            new THREE.Vector2(innerRadius, half * 0.55),
+            new THREE.Vector2(innerRadius, half * 0.72),
+            new THREE.Vector2(innerRadius + 0.04, half * 0.94),
+            new THREE.Vector2(radius * 0.3, half),
+            new THREE.Vector2(radius * 0.82, half),
+            new THREE.Vector2(radius * 0.94, half * 0.85),
+            new THREE.Vector2(radius * 0.995, half * 0.5),
+            new THREE.Vector2(radius, half * 0.18),
+            new THREE.Vector2(radius, -half * 0.18),
+            new THREE.Vector2(radius * 0.995, -half * 0.5),
+            new THREE.Vector2(radius * 0.94, -half * 0.85),
+            new THREE.Vector2(radius * 0.82, -half),
+            new THREE.Vector2(radius * 0.3, -half),
+            new THREE.Vector2(innerRadius + 0.04, -half * 0.94),
+            new THREE.Vector2(innerRadius, -half * 0.72),
+            new THREE.Vector2(innerRadius, half * 0.72),
           ];
           const geometry = new THREE.LatheGeometry(points, 128);
           geometries.push(geometry);
@@ -285,17 +285,17 @@ function LoaderScene({ onReady }: LoaderSceneProps) {
         addCylinder(0.15, 0.09, brushedSteel, -1.04, 64, core);
         addCylinder(0.15, 0.09, brushedSteel, 1.04, 64, core);
 
-        addPlate(0.46, 0.18, rubberInner, -1.24, innerLeft);
-        addPlate(0.46, 0.18, rubberInner, 1.24, innerRight);
-        addPlate(0.59, 0.28, rubber, -1.49, outerLeft);
-        addPlate(0.59, 0.28, rubber, 1.49, outerRight);
+        addPlate(0.46, 0.26, rubberInner, -1.25, innerLeft);
+        addPlate(0.46, 0.26, rubberInner, 1.25, innerRight);
+        addPlate(0.59, 0.34, rubber, -1.56, outerLeft);
+        addPlate(0.59, 0.34, rubber, 1.56, outerRight);
 
-        addCylinder(0.1, 0.18, steel, -1.64, 48, hubLeft);
-        addCylinder(0.1, 0.18, steel, 1.64, 48, hubRight);
-        addCylinder(0.14, 0.055, steel, -1.72, 48, hubLeft);
-        addCylinder(0.14, 0.055, steel, 1.72, 48, hubRight);
-        addCylinder(0.068, 0.02, socket, -1.751, 6, hubLeft);
-        addCylinder(0.068, 0.02, socket, 1.751, 6, hubRight);
+        addCylinder(0.1, 0.18, steel, -1.73, 48, hubLeft);
+        addCylinder(0.1, 0.18, steel, 1.73, 48, hubRight);
+        addCylinder(0.14, 0.06, steel, -1.84, 48, hubLeft);
+        addCylinder(0.14, 0.06, steel, 1.84, 48, hubRight);
+        addCylinder(0.068, 0.02, socket, -1.875, 6, hubLeft);
+        addCylinder(0.068, 0.02, socket, 1.875, 6, hubRight);
 
         const edgeRingGeometry = new THREE.TorusGeometry(
           0.586,
@@ -326,12 +326,12 @@ function LoaderScene({ onReady }: LoaderSceneProps) {
 
           const edgeRing = new THREE.Mesh(edgeRingGeometry, accent);
           edgeRing.rotation.y = Math.PI / 2;
-          edgeRing.position.x = side * 1.49;
+          edgeRing.position.x = side * 1.56;
           outerGroup.add(edgeRing);
 
           const faceRing = new THREE.Mesh(faceRingGeometry, accent);
           faceRing.rotation.y = Math.PI / 2;
-          faceRing.position.x = side * 1.627;
+          faceRing.position.x = side * 1.73;
           outerGroup.add(faceRing);
 
           const collarRing = new THREE.Mesh(collarRingGeometry, accent);
