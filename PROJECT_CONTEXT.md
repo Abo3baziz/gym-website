@@ -117,7 +117,7 @@ Motion uses CSS keyframes for above-the-fold entrances and `Reveal` for scroll-t
 ## Workflow conventions
 
 - GitHub Flow per `AGENTS.md`: all work on `ui/`-prefixed branches, Conventional Commits, no direct commits to `main`.
-- There is currently no remote. Implementation branches are created from `docs/project-planning` so task files travel with the code; when a GitHub remote is added, PRs target `main`.
+- Remote: `origin` at `github.com/Abo3baziz/gym-website` (private). `main` is the integration branch; PRs target `main`.
 - All implementation is delegated to DeepSeek V4.1 Flash by the orchestrator. Task files in `docs/tasks/` are the contract; acceptance criteria there are checked before a task is marked complete.
 - Validation: `npm run build` and `npm run lint` must pass before any task is considered done.
 

@@ -1,6 +1,6 @@
 # PROJECT_PROGRESS.md
 
-Status: implementation complete — tasks 01–10 built and verified; tasks 01–08 reviewed by the orchestrator. Open items: maintainer review of Arabic copy, real reconnect photo export, GitHub remote + PR, Vercel deployment.
+Status: implementation complete — tasks 01–10 built and verified; tasks 01–08 reviewed by the orchestrator. Open items: maintainer review of Arabic copy, real reconnect photo export, Vercel deployment.
 
 ## Decisions (settled with maintainer)
 
@@ -37,7 +37,8 @@ Status: implementation complete — tasks 01–10 built and verified; tasks 01�
 
 ## Branches
 
-- `main` — bootstrap only.
+- `main` — integration branch; tasks 01–10 merged.
+- `origin` — `github.com/Abo3baziz/gym-website` (private); `main` pushed.
 - `docs/project-planning` — context, progress, and task files. Implementation branches cut from here.
 - `ui/project-scaffold-home` — tasks 01–08 (scaffold, components, i18n, all three pages, component fixes).
 - `ui/polish-animations-metadata` — task 09 (motion, social metadata, crawl files, a11y polish).
@@ -45,6 +46,5 @@ Status: implementation complete — tasks 01–10 built and verified; tasks 01�
 
 ## Known gaps
 
-- No GitHub remote yet; PRs will be opened once the maintainer adds one.
 - Arabic copy is drafted and pending maintainer review.
 - The About reconnect section still uses the gray placeholder until the real photo export is supplied.
